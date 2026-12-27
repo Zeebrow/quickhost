@@ -6,6 +6,13 @@
 
 ## Usage
 
+Put `--help` after the part of the command you want to explore.
+With the `null` plugin installed, for example:
+
+- `main.py --help` lists installed plugins and global options.
+- `main.py null --help` lists the plugin's actions.
+- `main.py null make --help` shows options for the `make` action.
+
 ```
 $ main.py null -h
 usage: main.py null [-h] {init,make,describe,update,destroy,list-all,destroy-all} ...

@@ -47,8 +47,7 @@ def do_logging(level: int):
 
 
 def get_main_parser():
-    parser = argparse.ArgumentParser(description="make a host, quickly", add_help=False)
-    parser.add_argument("--help", "-h", action='store_true', required=False, help="help")
+    parser = argparse.ArgumentParser(description="make a host, quickly")
     parser.add_argument("-v", dest='verbosity', action='count', default=0, required=False, help="output verbosity")
     parser.add_argument("--version", action='store_true', required=False, help="display version information")
     return parser

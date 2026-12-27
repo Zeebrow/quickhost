@@ -36,9 +36,14 @@ def cli_main() -> CliResponse:
     app_parser = Cli.get_main_parser()
 
     plugin_parsers = {}
-    main_subparser = app_parser.add_subparsers(dest='plugin')
+    if plugins:
+        app_parser.epilog = "For plugin help, run %(prog)s <plugin> --help."
+        main_subparser = app_parser.add_subparsers(dest='plugin', title='installed plugins')
+    else:
+        app_parser.epilog = "No plugins are installed! Try pip install --user quickhost-aws"
     for name, p in plugins.items():
         plugin_subparser = main_subparser.add_parser(name)
+        plugin_subparser.epilog = "For action help, run %(prog)s <action> --help."
         plugin_parsers[p.name] = plugin_subparser
         plugin_parser_class: ParserBase = p.parser
         plugin_parser_class().add_subparsers(plugin_subparser)  # pyright: ignore
@@ -59,9 +64,11 @@ def cli_main() -> CliResponse:
         except Exception:
             return CliResponse('', 'package info not available for Python {}.{}'.format(sys.version_info.major, sys.version_info.minor), 1)
 
-    if dict(plugins) == {}:
+    if not plugins:
+        message = app_parser.epilog
+        app_parser.epilog = None
         app_parser.print_help()
-        return CliResponse('', "No plugins are installed! Try pip install --user quickhost-aws", 1)
+        return CliResponse('', message, 1)
 
     tgt_plugin = args.pop('plugin', None)
     logger.debug("tgt_plugin={}".format(tgt_plugin))
