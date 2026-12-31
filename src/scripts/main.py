@@ -104,7 +104,11 @@ def cli_main() -> CliResponse:
         raise Exception("something went wrong")
 
 
-fd1, fd2, rc = cli_main()
+try:
+    fd1, fd2, rc = cli_main()
+except KeyboardInterrupt:
+    sys.stderr.write("\nInterrupted.\n")
+    raise SystemExit(130) from None
 if fd1:
     sys.stdout.write("\033[32m{}\033[0m".format(fd1) + "\n")
 if fd2:
